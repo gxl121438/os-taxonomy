@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Spectral", "Songti SC", Georgia, serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color-scheme: dark;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  background-color: #050813;
+  color: #e6e0d4;
+}
+
+body {
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(110, 168, 254, 0.12), transparent 60%),
+    radial-gradient(900px 500px at 10% 10%, rgba(232, 185, 116, 0.08), transparent 60%),
+    radial-gradient(800px 800px at 50% 120%, rgba(167, 139, 250, 0.10), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* 星点噪声背景 */
+.starfield::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 70% 60%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 40% 80%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 85% 15%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 55% 45%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 10% 70%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 92% 88%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 33% 12%, rgba(255, 255, 255, 0.5), transparent);
+  background-size: 100% 100%;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #070b18;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2849;
+  border-radius: 6px;
+  border: 2px solid #070b18;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2c3760;
+}
+
+/* D3 图谱节点交互 */
+.graph-node {
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+.graph-node:hover {
+  filter: brightness(1.4);
+}
+.graph-node.is-focused {
+  filter: drop-shadow(0 0 8px rgba(232, 185, 116, 0.9));
+}
+
+.graph-link {
+  transition: stroke-opacity 0.2s ease;
+}
+.graph-link:hover {
+  stroke-opacity: 1;
+}
+
+/* 选中态描边按钮 */
+.btn-ghost {
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover {
+  box-shadow: 0 0 18px rgba(110, 168, 254, 0.35);
+  border-color: rgba(110, 168, 254, 0.7);
+}
+
+/* 文字渐隐入场 */
+.reveal {
+  animation: floatUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* 网格细线 */
+.hairline {
+  background-image: linear-gradient(to right, transparent, rgba(232, 185, 116, 0.25), transparent);
+  height: 1px;
+}
+
+/* 文本选中色 */
+::selection {
+  background: rgba(232, 185, 116, 0.3);
+  color: #fff;
+}
